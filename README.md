@@ -206,12 +206,17 @@ Estos valores corresponden únicamente a la instalación utilizada como referenc
 
 ---
 
+## 🔋 Conservación del almacenamiento (Android 0.2.0)
+
+La rama Android dispone de una estrategia asesora independiente del despacho económico: ventana objetivo de 40 puntos de SOC, temperatura interior y duración astronómica del día para recomendar límites diarios de corriente. La prioridad es conservar la disponibilidad funcional del almacenamiento. Véase [guía de conservación](docs/BATTERY.md). Esta funcionalidad no está incorporada al motor Python de este archivo de la rama principal; tampoco modifica automáticamente el inversor.
+
 ## 📚 Documentación técnica
 
 El desarrollo matemático, los algoritmos y el protocolo experimental se mantienen separados del README:
 
 | Documento | Contenido |
 |---|---|
+| 🔋 [**BATTERY.md**](docs/BATTERY.md) | Conservación de baterías y guía de uso Android |
 | 📐 [**MODEL.md**](docs/MODEL.md) | Modelo físico, energético y matemático |
 | 🔋 [**DISPATCH.md**](docs/DISPATCH.md) | Batería, SOC, compra, venta y despacho horario |
 | 📅 [**WEEKLY.md**](docs/WEEKLY.md) | Planificación semanal, cargas flexibles y gestión térmica |
@@ -619,17 +624,22 @@ These parameters describe only the current reference installation and can be rep
 
 ---
 
+## 🔋 Battery preservation (Android 0.2.0)
+
+The Android branch has a separate advisory strategy using a 40 percentage-point SOC target window, indoor temperature and astronomical daylight duration to recommend daily current limits. Its priority is functional storage longevity. See the [battery preservation guide](docs/BATTERYen.md). This feature is not integrated into the Python engine in this main-branch archive and does not automatically control the inverter.
+
 ## 📚 Technical documentation
 
 Detailed mathematical models, algorithms and experimental-validation procedures are kept outside the README:
 
 | Document | Contents |
 |---|---|
-| 📐 [**MODEL.md**](docs/MODEL.md) | Physical, energy and mathematical model |
-| 🔋 [**DISPATCH.md**](docs/DISPATCH.md) | Battery, SOC, grid import/export and hourly dispatch |
-| 📅 [**WEEKLY.md**](docs/WEEKLY.md) | Weekly scheduling, flexible loads and thermal management |
-| 🧪 [**VALIDATION.md**](docs/VALIDATION.md) | Experimental validation methodology |
-| 🏗️ [**ARCHITECTURE.md**](docs/ARCHITECTURE.md) | Software architecture and evolution towards real control |
+| 🔋 [**BATTERYen.md**](docs/BATTERYen.md) | Battery preservation and Android user guide |
+| 📐 [**MODELen.md**](docs/MODELen.md) | Physical, energy and mathematical model |
+| 🔋 [**DISPATCHen.md**](docs/DISPATCHen.md) | Battery, SOC, grid import/export and hourly dispatch |
+| 📅 [**WEEKLYen.md**](docs/WEEKLYen.md) | Weekly scheduling, flexible loads and thermal management |
+| 🧪 [**VALIDATIONen.md**](docs/VALIDATIONen.md) | Experimental validation methodology |
+| 🏗️ [**ARCHITECTUREen.md**](docs/ARCHITECTUREen.md) | Software architecture and evolution towards real control |
 | ⚙️ [**INSTALLATIONen.md**](docs/INSTALLATIONen.md) | Installation, APIs, credentials and setup |
 
 ---
