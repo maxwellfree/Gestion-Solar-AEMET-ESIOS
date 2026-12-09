@@ -68,7 +68,13 @@ body {
 }
 .gs-view--active { display: block; }
 
-.gs-tabbar { display: flex; border-top: 1px solid var(--gs-border); background: var(--gs-surface); }
+.gs-tabbar {
+  display: flex;
+  flex-shrink: 0;
+  border-top: 1px solid var(--gs-border);
+  background: var(--gs-surface);
+  padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+}
 .gs-tab {
   flex: 1; padding: 12px 0; border: 0; background: transparent;
   font-size: 13px; color: var(--gs-text-muted); cursor: pointer;
