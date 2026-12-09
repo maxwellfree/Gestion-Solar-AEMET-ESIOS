@@ -1889,3 +1889,8 @@ outperforms the reference strategies
 ```
 
 These results will constitute the experimental basis for a future scientific publication.
+
+
+## Battery preservation extension
+
+See [BATTERYen.md](BATTERYen.md) for the Android advisory model, limitations and validation plan. It is separate from the current Python implementation.

@@ -1576,3 +1576,8 @@ sin comprometer:
 - confort;
 - seguridad;
 - disponibilidad energética.
+
+
+## Extensión de conservación de baterías
+
+Véase [BATTERY.md](BATTERY.md) para el modelo asesor Android, sus limitaciones y el plan de validación. Es independiente de la implementación Python actual.

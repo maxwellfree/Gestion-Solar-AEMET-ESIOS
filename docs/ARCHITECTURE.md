@@ -2092,3 +2092,8 @@ manteniendo una separación clara entre:
 
 Esta separación permitirá utilizar el mismo núcleo tanto para investigación
 científica como para una futura aplicación doméstica de control energético.
+
+
+## Extensión de conservación de baterías
+
+Véase [BATTERY.md](BATTERY.md) para el modelo asesor Android, sus limitaciones y el plan de validación. Es independiente de la implementación Python actual.

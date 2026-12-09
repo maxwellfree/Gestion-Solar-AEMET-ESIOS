@@ -2096,3 +2096,8 @@ manteniendo una separación clara entre:
 
 Esta separación permitirá utilizar el mismo núcleo tanto para investigación
 científica como para una futura aplicación doméstica de control energético.
+
+
+## Battery preservation extension
+
+See [BATTERYen.md](BATTERYen.md) for the Android advisory model, limitations and validation plan. It is separate from the current Python implementation.

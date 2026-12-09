@@ -2304,3 +2304,8 @@ es superior a las estrategias de referencia
 
 Ese conjunto de resultados constituirá la base experimental para una futura
 publicación científica.
+
+
+## Extensión de conservación de baterías
+
+Véase [BATTERY.md](BATTERY.md) para el modelo asesor Android, sus limitaciones y el plan de validación. Es independiente de la implementación Python actual.

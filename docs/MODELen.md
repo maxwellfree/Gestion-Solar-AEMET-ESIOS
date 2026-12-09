@@ -1091,3 +1091,8 @@ The transition from simulation to real control requires:
 This separation between **prediction**, **optimization**, **validation**, and
 **control** allows the project to evolve progressively without compromising
 installation safety.
+
+
+## Battery preservation extension
+
+See [BATTERYen.md](BATTERYen.md) for the Android advisory model, limitations and validation plan. It is separate from the current Python implementation.
