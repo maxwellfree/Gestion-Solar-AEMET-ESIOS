@@ -124,8 +124,8 @@ if [ -n "$APK" ]; then
   echo
   echo "========================================================"
   mkdir -p "$ROOT/installation"
-  cp "$APK" "$ROOT/installation/app-solerV2.apk"
-  echo " APK generado: $ROOT/installation/app-solerV2.apk"
+  cp "$APK" "$ROOT/installation/app-solerV2.1.apk"
+  echo " APK generado: $ROOT/installation/app-solerV2.1.apk"
   echo "========================================================"
 else
   echo "No se encontró el APK. Revisa la salida de Gradle." >&2

@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "generated_at": "2026-12-10T11:14:15",
   "adapter": "android_adapter.py",
   "engine_files": [
     "aemet.py",
@@ -14,6 +15,7 @@
     "battery/objectives.py",
     "battery/optimization.py",
     "battery/schedule.py",
+    "battery/static.py",
     "battery/thermal.py",
     "cache.py",
     "config.py",
@@ -39,6 +41,7 @@
     "battery/objectives.py",
     "battery/optimization.py",
     "battery/schedule.py",
+    "battery/static.py",
     "battery/thermal.py",
     "cache.py",
     "config.py",

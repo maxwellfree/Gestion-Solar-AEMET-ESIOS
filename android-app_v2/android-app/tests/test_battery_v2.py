@@ -17,3 +17,14 @@ class V2(unittest.TestCase):
  def test_autonomous(self):
   r=adapter.run_battery(dict(config=CFG,soc=.55,minimum=.35,temperature=20,mode='autonomo',now='2026-12-10T12:00:00+01:00'))
   self.assertEqual(r['charge_a'],6);self.assertEqual(r['discharge_a'],0)
+ def test_static_contract(self):
+  rows=adapter.run_plan(config=CFG,soc=.55,demo=True)['energy']['balance']
+  p=dict(config=CFG,soc=.55,minimum=.35,temperature=20,mode='conservacion',strategy='estatico',weights=[0,0,1],now='2026-12-10T12:01:00+01:00',balance=rows)
+  r=adapter.run_battery(p);self.assertEqual(r['mode'],'estatico');self.assertEqual(r['schedule'][0]['hora'],'13:00');self.assertEqual(len(r['annual_reference']),12);self.assertEqual(len(r['objective_map']),121)
+  for v in [r,r['baseline'],*r['comparisons'].values()]:
+   self.assertEqual(len(v['schedule']),11);self.assertEqual(v['schedule'][0]['hora'],'13:00')
+   for f in v['schedule']:
+    self.assertLessEqual(f['charge_a'],v['charge_limit_a']+1e-8);self.assertLessEqual(f['discharge_a'],v['discharge_limit_a']+1e-8)
+  import json
+  json.dumps(r,allow_nan=False)
+  fixture=Path(__file__).parent/'fixtures'/'battery-v21.json';fixture.parent.mkdir(exist_ok=True);fixture.write_text(json.dumps(r))

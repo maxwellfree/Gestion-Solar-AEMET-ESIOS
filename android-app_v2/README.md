@@ -1,3 +1,11 @@
+## V2.1 — optimización estática / static optimization
+
+- [Modelo estático](docs/STATIC-V21.md) / [Static model](docs/STATIC-V21en.md)
+- [Uso / Operation](docs/OPERATION-V21.md)
+- [Validación](docs/VALIDATION-V21.md) / [Validation](docs/VALIDATION-V21en.md)
+
+V2.1 añade límites constantes; V2 dinámico y despacho histórico permanecen separados. / V2.1 adds constant limits; dynamic V2 and legacy dispatch remain separate.
+
 <div align="center">
 
 # ☀️ Gestión Solar Predictiva

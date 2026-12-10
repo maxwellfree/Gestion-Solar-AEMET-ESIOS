@@ -251,3 +251,15 @@ input[type="range"] { accent-color: var(--gs-primary); }
 .gs-bat-run { background:#145c48;color:white;border:0;border-radius:8px; }
 .gs-bat-table { width:100%; border-collapse:collapse; font-size:13px; }
 .gs-bat-table td,.gs-bat-table th { padding:6px 2px; text-align:right; border-bottom:1px solid var(--gs-border); }
+/* V2.1: safe area and legible charts */
+.gs-topbar { padding-top: max(24px, env(safe-area-inset-top, 0px)); min-height: calc(56px + max(24px, env(safe-area-inset-top, 0px))); flex-shrink:0; }
+.gs-chart-grid { stroke: currentColor; opacity:.2; }
+.gs-chart-legend { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; }
+.gs-chart-legend i { display:inline-block; width:12px; height:4px; margin-right:4px; vertical-align:middle; }
+.gs-table-scroll { overflow-x:auto; }
+.gs-table-scroll table { min-width:540px; }
+.gs-bat-card h3 { margin-top:0; }
+.gs-bat-warning { color:var(--gs-text); }
+.gs-bat svg text { fill:currentColor; }
+.gs-bat input,.gs-bat select { background:var(--gs-surface); color:var(--gs-text); }
+@media (prefers-color-scheme: dark) { .gs-bat svg#b-triangle path { fill:#263e36; } .gs-bat svg#b-triangle circle { fill:#8fe0bc; } }

@@ -1665,7 +1665,9 @@ if __name__ == "__main__":  # pragma: no cover - utilidad de depuración
 
 def run_battery(payload):
     """Use the shared V2 package, without external queries."""
-    from battery import optimize_battery
+    from battery import optimize_battery, optimize_static
+    from battery.astronomy import solar_day
+    from calendar import isleap
     from battery.autonomous import autonomous
     from datetime import datetime
     cfg = payload['config']; b = cfg['battery']; inv = cfg['inverter']
@@ -1676,13 +1678,31 @@ def run_battery(payload):
     eta = float(b['efficiency'])**.5
     params = dict(capacity_ah=q, voltage_nominal=51.2, soc_min=payload['minimum'], soc_max=b['max_soc'], soc_current=payload['soc'], temperature_c=payload['temperature'], max_charge_a=limit,max_discharge_a=limit,efficiency_charge=eta,efficiency_discharge=eta)
     now = datetime.fromisoformat(payload['now'])
+    def annual_reference():
+        loc=cfg['location']; lat=loc.get('latitude'); lon=loc.get('longitude')
+        if lat is None or lon is None: return []
+        days=366 if isleap(now.year) else 365
+        from datetime import date
+        result=[]
+        for month in range(1,13):
+            day=date(now.year,month,15).timetuple().tm_yday
+            sun=solar_day(day,float(lat),float(lon),0,days)
+            result.append(dict(month=month,day_hours=sun['day'],night_hours=sun['night'],charge_a=min(10,.4*q/sun['day']) if sun['day']>0 else 0,discharge_a=min(10,.4*q/sun['night']) if sun['night']>0 else 0))
+        return result
     if payload['mode']=='autonomo':
         loc=cfg['location']
-        return autonomous(params,now,float(loc['latitude']),float(loc['longitude']),now.utcoffset().total_seconds()/3600)
+        r=autonomous(params,now,float(loc['latitude']),float(loc['longitude']),now.utcoffset().total_seconds()/3600)
+        r['annual_reference']=annual_reference()
+        return r
     rows=payload['balance']
     start=now.hour+int(bool(now.minute or now.second or now.microsecond))
     rows=[r for r in rows if int(r['hora'].split(':')[0])>=start]
     if not rows: raise ValueError('No quedan horas completas hoy.')
-    r=optimize_battery(params,payload['weights'],[x['fv_kw'] for x in rows],[x['demanda_kw'] for x in rows],[x['precio_compra'] for x in rows],export_prices=[x['precio_venta'] for x in rows])
-    for row,src in zip(r['schedule'],rows): row['hora']=src['hora']
+    strategy=payload.get('strategy','dinamico')
+    if strategy not in ('estatico','dinamico'): raise ValueError('Algoritmo inválido')
+    solver=optimize_static if strategy=='estatico' else optimize_battery
+    r=solver(params,payload['weights'],[x['fv_kw'] for x in rows],[x['demanda_kw'] for x in rows],[x['precio_compra'] for x in rows],export_prices=[x['precio_venta'] for x in rows])
+    for variant in [r]+([r['baseline']]+list(r['comparisons'].values()) if strategy=='estatico' else []):
+        for row,src in zip(variant.get('schedule',[]),rows): row['hora']=src['hora']
+    r['annual_reference']=annual_reference()
     return r
