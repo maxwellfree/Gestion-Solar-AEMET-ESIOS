@@ -16,6 +16,7 @@
  * frágiles de ons-navigator con páginas generadas dinámicamente.
  */
 
+import { renderBattery } from "./battery-screen.js";
 import { SolarApi } from "./api.js";
 import { mapPlan } from "./mapper.js";
 import { createOnboarding } from "./onboarding.js";
@@ -161,9 +162,10 @@ const App = {
 
   /** Desactiva el modo demostración y vuelve al motor con datos reales. */
   enableRealMode() {
+    const wasDemo=this.api.demo;
     this.api.demo = false;
     this.api.mode = "auto";
-    if (this.api.fellBackToDemo) {
+    if (wasDemo || this.api.fellBackToDemo) {
       this.api.fellBackToDemo = false;
       this.api.engine = null;
       this.api.enginePromise = null;
@@ -240,6 +242,7 @@ const App = {
       this.$shell.find(".gs-view").removeClass("gs-view--active");
       this.$shell.find("#view-" + view).addClass("gs-view--active");
       this.$shell.find("#shell-title").text($tab.data("title"));
+      if (view === "bateria") this.renderBatteryTab();
     });
   },
 
@@ -275,6 +278,15 @@ const App = {
     });
   },
 
+  renderBatteryTab() {
+    const config = this.api.getConfig();
+    const loc = config.location || {};
+    const key = JSON.stringify([loc.country, loc.region, loc.municipality]);
+    let coords = this.batteryCoordinates?.key === key ? this.batteryCoordinates.coords : null;
+    if (!coords) { try { const cached = JSON.parse(localStorage.getItem("gs.battery.coords.v1") || "null"); if (cached?.key === key) coords = cached.coords; } catch {} }
+    renderBattery(this.$shell.find("#view-bateria")[0], config, coords, this.api);
+  },
+
   renderAll() {
     if (!this.$shell) return;
     const ctx = {
@@ -307,10 +319,12 @@ const App = {
       onDisableDemo: () => this.disableDemo(),
     });
     renderHelp(this.$shell.find("#view-ayuda"));
+    this.renderBatteryTab();
     this.rebuildIndex();
   },
 
   async run({ soc = null, refresh = false, quiet = false } = {}) {
+    if (this.busy) return;
     if (soc !== null) this.soc = soc;
     this.busy = true;
     this.error = null;
@@ -330,15 +344,24 @@ const App = {
       let coordinates = null;
       if (!this.api.demo && isNativeHttpAvailable()) {
         if (needOverlay) this.setBootMessage("Consultando PVGIS…");
-        const nativo = await fetchPvgisSeries(this.api.getConfig());
+        const today=new Date();const day=[today.getFullYear(),today.getMonth()+1,today.getDate()].join("-");
+        const pvKey=JSON.stringify([day,this.api.getConfig().location,this.api.getConfig().pv]);
+        if(!this.nativePvCache)try{this.nativePvCache=JSON.parse(localStorage.getItem("gs.pvgis.daily.v21")||"null");}catch{}
+        const nativo = this.nativePvCache?.key===pvKey ? this.nativePvCache.value : await fetchPvgisSeries(this.api.getConfig());
+        if(nativo){this.nativePvCache={key:pvKey,value:nativo};try{localStorage.setItem("gs.pvgis.daily.v21",JSON.stringify(this.nativePvCache));}catch{}}
         if (nativo) {
           pvgis = nativo.serie;
           coordinates = nativo.coordinates;
+          if (coordinates) {
+            const loc = this.api.getConfig().location || {};
+            this.batteryCoordinates = {key: JSON.stringify([loc.country, loc.region, loc.municipality]), coords: coordinates};
+            try { localStorage.setItem("gs.battery.coords.v1", JSON.stringify(this.batteryCoordinates)); } catch {}
+          }
         }
         if (needOverlay) this.setBootMessage(refresh ? "Actualizando datos…" : "Preparando tu plan energético…");
       }
 
-      const result = await this.api.runPlan({ soc: this.soc, refresh, pvgis, coordinates });
+      const result = await this.api.runPlan({ soc: this.soc, refresh: false, pvgis, coordinates });
       if (result.status === "error") {
         this.ui = null;
         this.error = mapPlan(result).error;

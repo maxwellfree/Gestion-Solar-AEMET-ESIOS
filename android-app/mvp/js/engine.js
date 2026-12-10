@@ -148,6 +148,7 @@ async function installEngineFiles(pyodide, pythonUrl) {
     const response = await fetch(`${pythonUrl}${file}`);
     if (!response.ok) throw new Error(`No se pudo cargar ${file}`);
     const text = await response.text();
+    pyodide.FS.mkdirTree(`/engine/${file}`.split("/").slice(0,-1).join("/"));
     pyodide.FS.writeFile(`/engine/${file}`, text);
   }
 
@@ -156,7 +157,14 @@ import sys
 if "/engine" not in sys.path:
     sys.path.insert(0, "/engine")
 import android_adapter
+import os
+os.environ['GESTION_SOLAR_CACHE_DIR']='/engine/daily-cache'
 `);
+  pyodide.FS.mkdirTree('/engine/daily-cache');
+  try {
+    const saved=JSON.parse(localStorage.getItem('gs.daily-cache.v2')||'{}');
+    for(const [name,value] of Object.entries(saved)) if(/^[a-f0-9]{64}\.json$/.test(name)) pyodide.FS.writeFile('/engine/daily-cache/'+name,value);
+  } catch {}
 
   return manifest;
 }
@@ -168,15 +176,18 @@ class PyodideEngine {
   }
 
   async runPlan({ config, credentials, soc, refresh = false, estrategia = null, demo = false, pvgis = null }) {
-    const payload = JSON.stringify({ config, credentials, soc, refresh, estrategia, demo, pvgis });
+    const d=new Date(); const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+    const payload = JSON.stringify({ config, credentials, soc, refresh, estrategia, demo, pvgis, date });
     this.pyodide.globals.set("__gs_payload", payload);
     try {
       const output = await this.pyodide.runPythonAsync(`
 import json
 import android_adapter
+from datetime import date
 _payload = json.loads(__gs_payload)
 _result = android_adapter.run_plan(
     config=_payload.get("config"),
+    date=date.fromisoformat(_payload["date"]),
     credentials=_payload.get("credentials"),
     soc=_payload.get("soc"),
     refresh=bool(_payload.get("refresh")),
@@ -189,7 +200,19 @@ android_adapter.dumps(_result)
       return JSON.parse(output);
     } finally {
       this.pyodide.globals.delete("__gs_payload");
+      try {
+        const fs=this.pyodide.FS, data={};
+        for(const name of fs.readdir('/engine/daily-cache').filter(n=>/^[a-f0-9]{64}\.json$/.test(n)).sort((a,b)=>fs.stat('/engine/daily-cache/'+b).mtime-fs.stat('/engine/daily-cache/'+a).mtime).slice(0,21)) data[name]=fs.readFile('/engine/daily-cache/'+name,{encoding:'utf8'});
+        localStorage.setItem('gs.daily-cache.v2',JSON.stringify(data));
+      } catch { this.cachePersistenceFailed=true; }
     }
+  }
+
+  async runBattery(payload) {
+    this.pyodide.globals.set('__gs_battery',JSON.stringify(payload));
+    try { return JSON.parse(await this.pyodide.runPythonAsync(`import json, android_adapter
+json.dumps(android_adapter.run_battery(json.loads(__gs_battery)), allow_nan=False)`)); }
+    finally { this.pyodide.globals.delete('__gs_battery'); }
   }
 
   async validateCredential(source, value) {

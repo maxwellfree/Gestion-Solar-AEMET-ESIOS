@@ -234,3 +234,32 @@ input[type="range"] { accent-color: var(--gs-primary); }
 .gs-help p { line-height: 1.55; margin: 8px 0 12px; }
 .gs-help__notice { border-left: 4px solid var(--gs-primary); }
 .gs-tabbar .gs-tab { min-width: 0; flex: 1 1 0; font-size: 12px; padding-left: 2px; padding-right: 2px; }
+
+/* Conservación de baterías */
+.gs-bat { padding: 14px; max-width: 680px; margin: auto; line-height: 1.45; }
+.gs-bat-card { background: var(--gs-surface); border: 1px solid var(--gs-border); border-radius: 14px; padding: 14px; margin: 12px 0; }
+.gs-bat label { display: block; font-size: 14px; margin: 8px 0; }
+.gs-bat input { display: block; width: 100%; box-sizing: border-box; padding: 10px; font-size: 18px; border: 1px solid var(--gs-border); border-radius: 8px; margin-top: 5px; }
+.gs-bat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gs-bat-grid > div { border: 1px solid var(--gs-border); padding: 10px; border-radius: 8px; }
+.gs-bat-grid strong { display: block; font-size: 30px; }
+.gs-bat-charge { color: #966200; } .gs-bat-discharge { color: #286bb0; }
+.gs-bat-warning { color: #9a4c00; font-size: 13px; }
+.gs-bat svg { width: 100%; height: auto; font-size: 10px; fill: var(--gs-text); }
+.gs-tabbar { flex-shrink: 0; padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
+.gs-bat select,.gs-bat-run { width:100%; padding:12px; font-size:16px; }
+.gs-bat-run { background:#145c48;color:white;border:0;border-radius:8px; }
+.gs-bat-table { width:100%; border-collapse:collapse; font-size:13px; }
+.gs-bat-table td,.gs-bat-table th { padding:6px 2px; text-align:right; border-bottom:1px solid var(--gs-border); }
+/* V2.1: safe area and legible charts */
+.gs-topbar { padding-top: max(24px, env(safe-area-inset-top, 0px)); min-height: calc(56px + max(24px, env(safe-area-inset-top, 0px))); flex-shrink:0; }
+.gs-chart-grid { stroke: currentColor; opacity:.2; }
+.gs-chart-legend { display:flex; flex-wrap:wrap; gap:8px; font-size:12px; }
+.gs-chart-legend i { display:inline-block; width:12px; height:4px; margin-right:4px; vertical-align:middle; }
+.gs-table-scroll { overflow-x:auto; }
+.gs-table-scroll table { min-width:540px; }
+.gs-bat-card h3 { margin-top:0; }
+.gs-bat-warning { color:var(--gs-text); }
+.gs-bat svg text { fill:currentColor; }
+.gs-bat input,.gs-bat select { background:var(--gs-surface); color:var(--gs-text); }
+@media (prefers-color-scheme: dark) { .gs-bat svg#b-triangle path { fill:#263e36; } .gs-bat svg#b-triangle circle { fill:#8fe0bc; } }

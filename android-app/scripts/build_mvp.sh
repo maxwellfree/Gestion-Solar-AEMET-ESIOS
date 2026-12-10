@@ -33,12 +33,18 @@ mkdir -p "$PYDEST"
 
 for f in "${ENGINE_FILES[@]}"; do
   if [[ ! -f "$ENGINE_DIR/$f" ]]; then
+    if [[ "$f" == "cache.py" ]]; then
+      echo "[build_mvp] AVISO: cache.py opcional no disponible"
+      continue
+    fi
     echo "[build_mvp] ERROR: falta $ENGINE_DIR/$f" >&2
     exit 1
   fi
   cp "$ENGINE_DIR/$f" "$PYDEST/$f"
 done
 
+mkdir -p "$PYDEST/battery"
+cp "$ENGINE_DIR/battery/"*.py "$PYDEST/battery/"
 cp "$ROOT/android_adapter.py" "$PYDEST/android_adapter.py"
 
 # Sanity check: el adaptador debe poder importarse sin red.
@@ -56,7 +62,8 @@ python3 - "$PYDEST" <<'PY'
 import json, os, sys
 from datetime import datetime
 dest = sys.argv[1]
-files = sorted(p for p in os.listdir(dest) if p.endswith(".py"))
+from pathlib import Path
+files = sorted(str(p.relative_to(dest)) for p in Path(dest).rglob("*.py"))
 manifest = {
     "schema_version": 1,
     "generated_at": datetime.now().isoformat(timespec="seconds"),

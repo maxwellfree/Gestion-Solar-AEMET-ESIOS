@@ -20,6 +20,11 @@ trap 'rm -rf "$TMP"' EXIT
 
 mkdir -p "$DEST"
 
+if [[ -s "$DEST/jquery.min.js" && -s "$DEST/onsenui/js/onsenui.min.js" && -s "$DEST/onsenui/css/onsenui.css" && -s "$DEST/onsenui/css/onsen-css-components.min.css" ]]; then
+  echo "[vendor_libs] Reutilizando librerías locales"
+  exit 0
+fi
+export npm_config_fetch_retries=1 npm_config_fetch_timeout=30000
 echo "[vendor_libs] Descargando jQuery $JQUERY_VERSION y OnsenUI $ONSENUI_VERSION"
 cd "$TMP"
 npm pack "jquery@$JQUERY_VERSION" "onsenui@$ONSENUI_VERSION" >/dev/null

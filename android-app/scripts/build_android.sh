@@ -123,7 +123,9 @@ APK="$(find "$GS/android/app/build/outputs/apk" -name '*.apk' 2>/dev/null | head
 if [ -n "$APK" ]; then
   echo
   echo "========================================================"
-  echo " APK generado: $APK"
+  mkdir -p "$ROOT/installation"
+  cp "$APK" "$ROOT/installation/app-solerV2.1.1.apk"
+  echo " APK generado: $ROOT/installation/app-solerV2.1.1.apk"
   echo "========================================================"
 else
   echo "No se encontró el APK. Revisa la salida de Gradle." >&2

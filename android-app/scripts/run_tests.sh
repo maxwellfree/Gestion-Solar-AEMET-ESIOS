@@ -21,6 +21,7 @@ echo
 echo "================ PRUEBAS JAVASCRIPT (UI) ==================="
 if command -v node >/dev/null 2>&1; then
   node tests/js/run.mjs
+  node tests/js/battery-v2.mjs
 else
   echo "node no disponible: se omiten las pruebas JS." >&2
 fi

@@ -27,6 +27,7 @@ export class SolarApi {
     this.enginePromise = null;
     this.fellBackToDemo = false;
     this.lastResult = null;
+    try { const snap=JSON.parse(localStorage.getItem('gs.plan.v2')||'null'); if(snap?.key===JSON.stringify(this.getConfig())) this.lastResult=snap.result; } catch {}
   }
 
   // --- Configuración y credenciales -------------------------------
@@ -36,6 +37,8 @@ export class SolarApi {
   }
 
   saveConfig(config) {
+    this.lastResult=null;
+    try { localStorage.removeItem("gs.plan.v2"); } catch {}
     return store.saveConfig(config, this.storage);
   }
 
@@ -116,13 +119,16 @@ export class SolarApi {
       config,
       credentials,
       soc,
-      refresh,
+      refresh: false, // Android: reuse successful daily source cache even on manual recalculation
       estrategia: estrategia || config.strategy,
       demo: this.demo,
       pvgis,
     });
 
-    this.lastResult = result;
+    if(result.status==='ok') {
+      this.lastResult = result;
+      if(!result.demo) try { localStorage.setItem('gs.plan.v2',JSON.stringify({key:JSON.stringify(this.getConfig()),result})); } catch {}
+    }
     return result;
   }
 

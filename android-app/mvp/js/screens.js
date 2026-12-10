@@ -1,3 +1,4 @@
+import {plot} from "./battery-charts.js";
 /**
  * screens.js
  * ==========
@@ -250,6 +251,9 @@ export function renderEnergy($el, ctx) {
   }
 
   const e = ui.energy;
+  const b=e.hourlyBalance||[],d=e.hourlyDispatch||[];
+  const graph=(title,rows,keys,unit,desc,range)=>rows.length&&keys.every(([,k])=>rows.every(r=>typeof r[k]==='number'&&Number.isFinite(r[k])))?plot(title,rows.map(r=>r.hora),keys.map(([name,k])=>({name,values:rows.map(r=>r[k])})),unit,desc,range):'';
+  const extra=graph('FV y demanda superpuestas',b,[['FV','fv_kw'],['Demanda','demanda_kw']],'kW','Balance previsto de 24 horas.')+graph('Precios horarios',b,[['Compra','precio_compra'],['Venta','precio_venta']],'€/kWh','Precios del balance diario.')+graph('Compra y venta de red',d,[['Compra','compra_red_kw'],['Venta','venta_red_kw']],'kW','Despacho general histórico, no optimizador estático.')+graph('Carga y descarga de batería',d,[['Carga','carga_bateria_kw'],['Descarga','descarga_bateria_kw']],'kW','Despacho general de 24 horas.')+graph('SOC previsto al final de cada hora',d.map(r=>({...r,soc_pct:r.soc_fin*100})),[['SOC','soc_pct']],'%','Despacho general; SOC inicial supuesto a medianoche.',[0,100]);
 
   const metricsHtml = (list) =>
     `<div class="gs-metric-grid">${list
@@ -291,6 +295,8 @@ export function renderEnergy($el, ctx) {
       ${e.priceSell ? `<div class="gs-metric"><div class="gs-metric__label">${esc(e.priceSell.label)} (${esc(e.priceSell.hora)})</div><div class="gs-metric__value">${esc(e.priceSell.value)}</div></div>` : ""}
     </div>
 
+    ${extra}
+    <p class="gs-hint">${esc(Object.entries(e.sourceOrigins||{}).map(([k,v])=>k+": "+v).join(" · "))}</p>
     <div class="gs-freshness" style="margin-top:16px">
       <span>${esc(ui.freshness.icon)} ${esc(ui.freshness.label)}</span>
       <span>Actualizado: ${esc(ui.updatedLabel)}</span>
@@ -342,7 +348,7 @@ export function renderSettings($el, ctx) {
 
     <div class="gs-group-title">Datos</div>
     <div class="gs-group">
-      ${item("Actualizar datos ahora", "Fuerza la descarga de AEMET / PVGIS / ESIOS", 'data-action="refresh"')}
+      ${item("Recalcular con caché diaria", "Recalcula con la caché diaria; descarga solo datos que falten", 'data-action="refresh"')}
       ${item("Diagnóstico de entorno", "Comprueba las dependencias Python del motor", 'data-action="probe"')}
     </div>
 

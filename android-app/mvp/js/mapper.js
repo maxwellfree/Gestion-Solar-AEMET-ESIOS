@@ -133,6 +133,9 @@ export function mapEnergy(result) {
     priceMax: prices.max_compra ? priceEntry("Compra máxima", prices.max_compra, "compra") : null,
     priceSell: prices.max_venta ? priceEntry("Venta máxima", prices.max_venta, "venta") : null,
     prices: prices.serie || [],
+    hourlyBalance: energy.balance || [],
+    hourlyDispatch: energy.hourly_dispatch || [],
+    sourceOrigins: result.source_origins || {},
     strategicActions: strategic.acciones || [],
     strategicReasons: strategic.razones || [],
   };
