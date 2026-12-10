@@ -1,5 +1,7 @@
 # Dispatch energético y gestión de batería
 
+> El motor V2 está implementado en `battery/`; los capítulos anteriores describen la arquitectura histórica y propuestas de investigación, no necesariamente el objetivo V2. Véanse [BATTERY.md](BATTERY.md), [OPERATION-V2.md](OPERATION-V2.md) y [VALIDATION-V2.md](VALIDATION-V2.md) para la especificación, operación y evidencia V2.
+
 ## Gestión Solar Predictiva — Lógica horaria de operación
 
 Este documento describe la lógica utilizada para transformar el balance
@@ -1580,4 +1582,4 @@ sin comprometer:
 
 ## Extensión de conservación de baterías
 
-Véase [BATTERY.md](BATTERY.md) para el modelo asesor Android, sus limitaciones y el plan de validación. Es independiente de la implementación Python actual.
+El motor V2 está implementado en `battery/`; los capítulos anteriores describen la arquitectura histórica y propuestas de investigación, no necesariamente el objetivo V2. Véanse [BATTERY.md](BATTERY.md), [OPERATION-V2.md](OPERATION-V2.md) y [VALIDATION-V2.md](VALIDATION-V2.md) para la especificación, operación y evidencia V2.

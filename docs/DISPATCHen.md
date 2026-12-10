@@ -1,5 +1,7 @@
 # Energy Dispatch and Battery Management
 
+> The V2 battery engine is implemented in `battery/`; the preceding chapters describe the legacy architecture and research proposals, not necessarily the V2 objective. See [BATTERYen.md](BATTERYen.md), [OPERATION-V2en.md](OPERATION-V2en.md) and [VALIDATION-V2en.md](VALIDATION-V2en.md) for the authoritative V2 specification, operation and evidence.
+
 ## Predictive Solar Energy Management — Hourly Operating Logic
 
 [🇪🇸 Versión en español](DISPATCH.md)
@@ -1376,4 +1378,4 @@ without compromising:
 
 ## Battery preservation extension
 
-See [BATTERYen.md](BATTERYen.md) for the Android advisory model, limitations and validation plan. It is separate from the current Python implementation.
+The V2 battery engine is implemented in `battery/`; the preceding chapters describe the legacy architecture and research proposals, not necessarily the V2 objective. See [BATTERYen.md](BATTERYen.md), [OPERATION-V2en.md](OPERATION-V2en.md) and [VALIDATION-V2en.md](VALIDATION-V2en.md) for the authoritative V2 specification, operation and evidence.

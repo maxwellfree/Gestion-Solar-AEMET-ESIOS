@@ -1,5 +1,7 @@
 # Installation and Configuration
 
+> For consolidated Python V2, follow [OPERATION-V2en.md](OPERATION-V2en.md). The older `.deb` instructions below are historical; no updated V2 package has been built.
+
 ## Predictive Solar Energy Management --- Setup Guide
 
 This document explains how to install, configure, and run **Predictive

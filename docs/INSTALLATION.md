@@ -1,5 +1,7 @@
 # Instalación y configuración
 
+> Para Python V2 consolidado, seguir [OPERATION-V2.md](OPERATION-V2.md). Las instrucciones del `.deb` anterior son históricas; no se ha construido un paquete V2 actualizado.
+
 ## Gestión Solar Predictiva — Guía de puesta en marcha
 
 Este documento explica cómo preparar el entorno de ejecución de **Gestión Solar Predictiva**, instalar sus dependencias y configurar el acceso a los servicios externos utilizados por el proyecto.
