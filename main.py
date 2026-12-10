@@ -35,8 +35,8 @@ Su responsabilidad es únicamente:
     2. Determinar la fecha de trabajo.
     3. Cargar la configuración física del sistema.
     4. Construir el perfil horario de demanda.
-    5. Obtener la previsión meteorológica, utilizando caché cuando proceda.
-    6. Obtener los precios eléctricos, utilizando caché cuando proceda.
+    5. Obtener la previsión meteorológica.
+    6. Obtener los precios eléctricos.
     7. Incorporar el estado actual de la batería.
     8. Ejecutar la estrategia seleccionada.
     9. Mostrar los resultados.
@@ -69,18 +69,6 @@ from datetime import datetime
 import requests
 
 
-from aemet import (
-    obtener_prevision_solar,
-)
-
-
-from esios import (
-    obtener_precios,
-    mostrar_tabla,
-    mostrar_resumen,
-)
-
-
 from config import (
     obtener_configuracion_sistema,
     ESTRATEGIA_DEFAULT,
@@ -98,9 +86,6 @@ from demand import (
     mostrar_perfil_demanda,
 )
 
-from aemet_hourly import (
-    obtener_prevision_horaria,
-)
 
 from solar import (
     obtener_perfil_fv_24h,
@@ -758,6 +743,43 @@ def mostrar_plan(
 # Programa principal
 # ==========================================================
 
+def mostrar_resultado_bateria(r, temperatura=None):
+    """Presentación humana; no modifica el resultado del optimizador."""
+    filas = r['schedule']
+    paso = r['time_step_minutes'] / 60
+    def hora_fin(f):
+        h, m = map(int, f['hora'].split(':'))
+        t = h*60 + m + r['time_step_minutes']
+        return f'{t//60:02d}:{t%60:02d}'
+    print('GESTIÓN PREDICTIVA DE BATERÍAS')
+    print('=' * 70)
+    print('Pesos: autoconsumo {:.0%} | economía {:.0%} | conservación {:.0%}'.format(*r['weights']))
+    if temperatura is not None:
+        print(f'Temperatura introducida: {temperatura:g} °C')
+    print(f"SOC inicial / máximo alcanzado / final: {filas[0]['soc_start']:.1%} / {max([filas[0]['soc_start']]+[f['soc_end'] for f in filas]):.1%} / {r['soc_final']:.1%}")
+    print(f"Techo SOC de planificación: {r['soc_target']:.1%}")
+    print(f"Producción FV prevista: {sum(f['pv_kw'] for f in filas)*paso:.2f} kWh")
+    print(f"Demanda prevista: {sum(f['demand_kw'] for f in filas)*paso:.2f} kWh")
+    print(f"Importación: {r['grid_import_kwh']:.2f} kWh | Exportación: {r['export_kwh']:.2f} kWh")
+    print(f"Coste neto estimado: {r['cost_eur']:.2f} EUR | Índice de estrés: {r['stress_index']:.5f}")
+    print(f"Picos planificados: carga {max(f['charge_a'] for f in filas):.2f} A | descarga {max(f['discharge_a'] for f in filas):.2f} A")
+    print('\nPROGRAMA DE CORRIENTES (valores medios previstos)')
+    print(f"{'Intervalo':<15} {'Carga A':>9} {'Descarga A':>11} {'SOC final':>10}")
+    grupos = []
+    for f in filas:
+        clave = (round(f['charge_a'], 2), round(f['discharge_a'], 2))
+        if grupos and grupos[-1][0] == clave and hora_fin(grupos[-1][2]) == f['hora']:
+            grupos[-1][2] = f
+        else:
+            grupos.append([clave, f, f])
+    for (c,d), a,b in grupos:
+        print(f"{a['hora']+'–'+hora_fin(b):<15} {c:9.2f} {d:11.2f} {b['soc_end']:10.1%}")
+    print('\nPlan desde {}; SOC inicial supuesto al comienzo de ese intervalo.'.format(filas[0]['hora']))
+    print('Solo informativo: las corrientes previstas no garantizan la corriente real.')
+    print('El techo SOC es de planificación, no un ajuste impuesto al inversor.')
+    print('El índice de estrés no predice años de vida útil.')
+
+
 def main():
     """
     Función principal del programa.
@@ -848,17 +870,31 @@ def main():
     )
 
 
-    parser.add_argument(
-        "--refresh",
-        action="store_true",
-        help=(
-            "Ignora la caché local y fuerza una nueva descarga "
-            "de los datos externos (AEMET y ESIOS)."
-        ),
-    )
-
+    parser.add_argument("--bateria-modo", choices=["autoconsumo", "economia", "conservacion", "equilibrado", "personalizado"])
+    parser.add_argument("--bateria-pesos", nargs=3, type=float, metavar=("AUTO", "EUROS", "VIDA"))
+    parser.add_argument("--temperatura-bateria", type=float)
+    parser.add_argument("--bateria-soc-min", type=float)
+    parser.add_argument("--bateria-soc-final-min", type=float)
+    parser.add_argument("--json", action="store_true", help="Salida JSON del plan de baterías para integración con otros programas.")
+    parser.add_argument("--actualizar-datos", action="store_true", help="Fuerza una nueva consulta de los datos externos.")
+    parser.add_argument("--sin-internet", action="store_true", help="Usa exclusivamente caché válida para la fecha solicitada.")
+    parser.add_argument("--autonomo", action="store_true", help="Conservación astronómica sin consultas externas.")
+    parser.add_argument("--latitud", type=float)
+    parser.add_argument("--longitud", type=float)
+    parser.add_argument("--desde-medianoche", action="store_true", help="SOC inicial referido a las 00:00.")
     args = parser.parse_args()
+    if args.autonomo and (args.actualizar_datos or args.bateria_modo not in (None, "conservacion")):
+        parser.error("--autonomo solo admite conservación y no actualiza datos")
+    if args.autonomo and args.temperatura_bateria is None:
+        parser.error("--autonomo requiere --temperatura-bateria")
+    if args.actualizar_datos and args.sin_internet:
+        parser.error("--actualizar-datos y --sin-internet son incompatibles")
+    if args.bateria_modo and args.temperatura_bateria is None:
+        parser.error("--temperatura-bateria es obligatorio para la gestión de baterías")
+    if args.bateria_modo == "personalizado" and args.bateria_pesos is None:
+        parser.error("--bateria-pesos requiere tres valores")
 
+    etapa = "configuración inicial"
     try:
         # ==================================================
         # 1. Configuración física de la instalación
@@ -893,7 +929,34 @@ def main():
         # 4. Fecha de trabajo
         # ==================================================
 
-        hoy = datetime.now().date()
+        ahora = datetime.now().astimezone()
+        hoy = ahora.date()
+        if args.autonomo:
+            import json
+            from battery.autonomous import autonomous
+            from solar import cargar_json, CACHE_COORDENADAS, clave_localizacion
+            loc = configuracion['localizacion']
+            lat = args.latitud if args.latitud is not None else loc.get('latitud')
+            lon = args.longitud if args.longitud is not None else loc.get('longitud')
+            if lat is None or lon is None:
+                dato = cargar_json(CACHE_COORDENADAS).get(clave_localizacion(municipio, loc.get('provincia', '')), {})
+                lat = dato.get('latitud') if lat is None else lat
+                lon = dato.get('longitud') if lon is None else lon
+            if lat is None or lon is None:
+                raise ValueError('Indique --latitud y --longitud; no se realizará geocodificación en línea.')
+            b = configuracion['bateria']; inv = configuracion['inversor']
+            lo = b['soc_min_normal'] if args.bateria_soc_min is None else args.bateria_soc_min
+            params = dict(capacity_ah=b['capacidad_total_ah'], voltage_nominal=b['tension_nominal_v'], soc_min=lo, soc_max=b['soc_max_normal'], soc_current=args.soc, temperature_c=args.temperatura_bateria, max_charge_a=min(b['corriente_carga_preferida_a'],inv['corriente_carga_max_a']), max_discharge_a=min(b['corriente_descarga_preferida_a'],inv['corriente_descarga_max_a']), terminal_soc_min=lo if args.bateria_soc_final_min is None else args.bateria_soc_final_min)
+            r = autonomous(params, ahora, float(lat), float(lon), ahora.utcoffset().total_seconds()/3600)
+            if args.json:
+                print(json.dumps(r, ensure_ascii=False, indent=2, allow_nan=False))
+            else:
+                print('MODO AUTÓNOMO — CONSERVACIÓN (sin previsiones ni precios)')
+                print('Fecha: {} | SOC actual: {:.1%} | objetivo: {:.1%}'.format(r['datetime'],r['soc_initial'],r['soc_target']))
+                print('Fase: {} | horas restantes: {:.2f}'.format('día' if r['daylight'] else 'noche',r['hours_remaining']))
+                print('Max A Charge: {} A | Max A Discharge: {} A'.format(r['charge_a'],r['discharge_a']))
+                print('Límites orientativos para la fase actual. Recalcular al cambiar SOC o temperatura. No garantizan el SOC final; BMS prioritario.')
+            return
 
         # ==================================================
         # 5. Configuración de demanda
@@ -912,36 +975,26 @@ def main():
         # 6. Predicción AEMET
         # ==================================================
 
-        prevision_completa = (
-            obtener_prevision_solar(
-                municipio,
-                refresh=args.refresh,
-            )
-        )
+        from aemet import obtener_prevision_solar
+        from aemet_hourly import obtener_prevision_horaria
+        from esios import obtener_precios, mostrar_tabla, mostrar_resumen
+        from cache import consultar_diario
+        fuentes = {}
 
-        prevision_hoy = (
-            seleccionar_prevision_hoy(
-                prevision_completa
-            )
-        )
+        def consultar(servicio, clave, funcion):
+            datos, origen = consultar_diario(servicio, clave, hoy, funcion,
+                actualizar=args.actualizar_datos, offline=args.sin_internet)
+            fuentes[servicio] = origen
+            print(f"{servicio}: {origen}", file=sys.stderr)
+            return datos
 
-        # ==================================================
-        # 7. Predicción meteorológica horaria AEMET
-        # ==================================================
-
-        prevision_horaria = obtener_prevision_horaria(
-            municipio,
-            refresh=args.refresh,
-        )
-
-        # ==================================================
-        # 8. Precios ESIOS
-        # ==================================================
-
-        precios = obtener_precios(
-            hoy,
-            refresh=args.refresh,
-        )
+        etapa = "AEMET: predicción diaria"
+        prevision_completa = consultar(etapa, str(municipio), lambda: obtener_prevision_solar(municipio))
+        prevision_hoy = seleccionar_prevision_hoy(prevision_completa)
+        etapa = "AEMET: predicción horaria"
+        prevision_horaria = consultar(etapa, str(municipio), lambda: obtener_prevision_horaria(municipio))
+        etapa = "ESIOS: precios eléctricos"
+        precios = consultar(etapa, "configuracion-esios-v1", lambda: obtener_precios(hoy))
 
         # ==================================================
         # Planificación semanal de servicios
@@ -961,7 +1014,6 @@ def main():
         plan_semanal = generar_plan_semanal(
             demanda=demanda,
             prevision_semanal=prevision_completa,
-            prevision_horaria=prevision_horaria,
         )
 
         # ==================================================
@@ -1017,6 +1069,24 @@ def main():
             perfil_fv=perfil_fv,
             precios=precios,
         )
+
+        if args.bateria_modo:
+            from battery import optimize_from_balance
+            import json
+            if not args.desde_medianoche:
+                # Start at the next full hourly interval; no partial-hour forecast invented.
+                inicio = ahora.hour + int(bool(ahora.minute or ahora.second or ahora.microsecond))
+                balance = balance[inicio:]
+                if not balance:
+                    raise ValueError('No quedan intervalos horarios completos hoy; use --autonomo o espere a mañana.')
+            resultado = optimize_from_balance(balance, configuracion, args.soc,
+                args.temperatura_bateria, args.bateria_pesos if args.bateria_modo == "personalizado" else args.bateria_modo,
+                args.bateria_soc_min, args.bateria_soc_final_min)
+            if args.json:
+                print(json.dumps(resultado, ensure_ascii=False, indent=2))
+            else:
+                mostrar_resultado_bateria(resultado, args.temperatura_bateria)
+            return
 
         metricas_balance = calcular_metricas_balance(
             balance
@@ -1223,34 +1293,22 @@ def main():
     # Errores de conexión
     # ======================================================
 
-    except requests.exceptions.Timeout:
-
+    
+    except requests.exceptions.Timeout as error:
         print(
-            "Error: alguna consulta ha excedido "
-            "el tiempo máximo de espera.",
+            f"Error de tiempo de espera en {etapa} "
+            f"({type(error).__name__}).",
             file=sys.stderr,
         )
-
         sys.exit(1)
 
     except requests.exceptions.HTTPError as error:
-
-        print(
-            f"Error HTTP al consultar las APIs: "
-            f"{error}",
-            file=sys.stderr,
-        )
-
+        codigo = error.response.status_code if error.response is not None else "desconocido"
+        print(f"Error HTTP {codigo} en {etapa}.", file=sys.stderr)
         sys.exit(1)
 
     except requests.exceptions.RequestException as error:
-
-        print(
-            f"Error de conexión con las APIs: "
-            f"{error}",
-            file=sys.stderr,
-        )
-
+        print(f"Error de conexión en {etapa} ({type(error).__name__}).", file=sys.stderr)
         sys.exit(1)
 
     # ======================================================
