@@ -1,3 +1,5 @@
+> V2.1: see [static model](STATIC-V21en.md), [operation](OPERATION-V21.md) and [validation](VALIDATION-V21en.md). This chapter describes earlier or legacy behavior.
+
 # Energy Dispatch and Battery Management
 
 > The V2 battery engine is implemented in `battery/`; the preceding chapters describe the legacy architecture and research proposals, not necessarily the V2 objective. See [BATTERYen.md](BATTERYen.md), [OPERATION-V2en.md](OPERATION-V2en.md) and [VALIDATION-V2en.md](VALIDATION-V2en.md) for the authoritative V2 specification, operation and evidence.

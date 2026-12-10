@@ -1,3 +1,11 @@
+## V2.1 — optimización estática / static optimization
+
+- [Modelo estático](docs/STATIC-V21.md) / [Static model](docs/STATIC-V21en.md)
+- [Uso / Operation](docs/OPERATION-V21.md)
+- [Validación](docs/VALIDATION-V21.md) / [Validation](docs/VALIDATION-V21en.md)
+
+V2.1 añade límites constantes; V2 dinámico y despacho histórico permanecen separados. / V2.1 adds constant limits; dynamic V2 and legacy dispatch remain separate.
+
 <div align="center">
 
 # ☀️ Gestión Solar Predictiva
@@ -206,9 +214,9 @@ Estos valores corresponden únicamente a la instalación utilizada como referenc
 
 ---
 
-## 🔋 Conservación del almacenamiento (Android 0.2.0)
+## Motor de baterías V2
 
-La rama Android dispone de una estrategia asesora independiente del despacho económico: ventana objetivo de 40 puntos de SOC, temperatura interior y duración astronómica del día para recomendar límites diarios de corriente. La prioridad es conservar la disponibilidad funcional del almacenamiento. Véase [guía de conservación](docs/BATTERY.md). Esta funcionalidad no está incorporada al motor Python de este archivo de la rama principal; tampoco modifica automáticamente el inversor.
+El motor Python consolidado implementa optimización ponderada, caché diaria persistente y asesoramiento astronómico autónomo. La integración Android V2 está pendiente. Véanse [modelo](docs/BATTERY.md), [operación](docs/OPERATION-V2.md) y [validación](docs/VALIDATION-V2.md).
 
 ## 📚 Documentación técnica
 
@@ -624,9 +632,9 @@ These parameters describe only the current reference installation and can be rep
 
 ---
 
-## 🔋 Battery preservation (Android 0.2.0)
+## Battery engine V2
 
-The Android branch has a separate advisory strategy using a 40 percentage-point SOC target window, indoor temperature and astronomical daylight duration to recommend daily current limits. Its priority is functional storage longevity. See the [battery preservation guide](docs/BATTERYen.md). This feature is not integrated into the Python engine in this main-branch archive and does not automatically control the inverter.
+The consolidated Python engine implements weighted optimization, persistent daily caching and autonomous astronomical advice. Android V2 integration is pending. See [model](docs/BATTERYen.md), [operation](docs/OPERATION-V2en.md) and [validation](docs/VALIDATION-V2en.md).
 
 ## 📚 Technical documentation
 

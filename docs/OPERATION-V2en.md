@@ -1,3 +1,5 @@
+> V2.1: see [static model](STATIC-V21en.md), [operation](OPERATION-V21.md) and [validation](VALIDATION-V21en.md). This chapter describes earlier or legacy behavior.
+
 # Python V2 engine operation
 
 [Español](OPERATION-V2.md) · [Model](BATTERYen.md) · [Validation](VALIDATION-V2en.md)

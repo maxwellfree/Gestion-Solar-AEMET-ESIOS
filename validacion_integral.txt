@@ -1,0 +1,332 @@
+
+======================================================================
+GESTIÓN SOLAR PREDICTIVA
+======================================================================
+
+Sistema fotovoltaico
+--------------------
+Nombre                : Instalación fotovoltaica residencial de referencia
+Paneles               : 10
+Potencia FV instalada : 6.05 kWp
+Inversor              : Deye SUN-6K-SG05LP1-EU-AM2-P
+Potencia inversor     : 6.00 kW
+Baterías              : 2 × SE-G5.1 Pro-B
+Energía nominal       : 10.24 kWh
+Ventana sostenible    : 6.656 kWh
+SOC normal            : 20–85 %
+
+Modelo de demanda
+-----------------
+Ocupantes              : 5 (2 adultos, 3 niños)
+Cargas modeladas       : 15
+Cargas flexibles       : 8
+Cargas automatizables  : 7
+Requieren presencia    : 9
+Potencia base estimada : 0.180 kW
+Demanda diaria teórica : 21.38 kWh
+Política de batería    : priorizar red frente a ciclos marginales
+
+Perfil horario teórico de demanda
+---------------------------------
+Hora        Base     Luz     Clima    Cocina     ACS   Lavadora   Otros     Total
+---------------------------------------------------------------------------------
+00:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+01:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+02:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+03:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+04:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+05:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+06:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+07:00       0.18    0.12      1.20      0.35    0.00       0.00    0.03      1.88
+08:00       0.18    0.12      2.40      0.00    0.00       0.00    0.03      2.73
+09:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+10:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+11:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+12:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+13:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+14:00       0.18    0.01      0.00      1.00    0.00       0.00    0.03      1.22
+15:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+16:00       0.18    0.01      0.00      0.00    0.00       0.00    0.03      0.22
+17:00       0.18    0.18      0.00      0.00    0.00       0.00    0.03      0.39
+18:00       0.18    0.18      1.80      0.00    0.00       0.00    0.03      2.19
+19:00       0.18    0.18      2.40      0.00    0.00       0.00    0.03      2.79
+20:00       0.18    0.18      2.40      0.90    0.00       0.00    0.03      3.69
+21:00       0.18    0.18      2.40      0.00    0.00       0.00    0.03      2.79
+22:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+23:00       0.18    0.03      0.00      0.00    0.00       0.00    0.03      0.24
+
+Demanda diaria teórica: 21.38 kWh
+
+Plan semanal sostenible de servicios
+------------------------------------
+Versión                : 2
+Estación               : invierno
+Horizonte              : 7 días
+
+Resumen semanal
+---------------
+Día         Fecha          Solar     Calidad   Confianza
+--------------------------------------------------------
+jueves      10/12/2026      1.00   excelente        alta
+viernes     11/12/2026      1.00   excelente        alta
+sábado      12/12/2026      1.00   excelente       media
+domingo     13/12/2026      1.00   excelente       media
+lunes       14/12/2026      1.00   excelente        baja
+martes      15/12/2026      0.60   aceptable        baja
+miércoles   16/12/2026      0.52   aceptable        baja
+
+Tareas desplazables
+-------------------
+jueves 10/12/2026 11:30–12:30 | Termo eléctrico de ACS (2.00 kW)
+jueves 10/12/2026 14:00–15:00 | Bomba de calor / aire acondicionado planta superior (1.20 kW)
+jueves 10/12/2026 14:00–15:30 | Lavadora (1.00 kW)
+jueves 10/12/2026 15:00–16:00 | Bomba de calor / aire acondicionado planta inferior (1.20 kW)
+viernes 11/12/2026 14:00–15:00 | Horno eléctrico (2.20 kW)
+viernes 11/12/2026 15:00–15:45 | Robot de cocina (1.20 kW)
+viernes 11/12/2026 15:00–16:30 | Lavadora (1.00 kW)
+domingo 13/12/2026 11:30–12:30 | Horno eléctrico (2.20 kW)
+domingo 13/12/2026 12:30–13:15 | Robot de cocina (1.20 kW)
+domingo 13/12/2026 13:30–15:00 | Lavadora (1.00 kW)
+lunes 14/12/2026 14:00–15:30 | Lavadora (1.00 kW)
+
+ACS
+---
+jueves 10/12/2026: Priorizar captación solar térmica y bomba de intercambio. No activar termo eléctrico salvo temperatura insuficiente.
+viernes 11/12/2026: Priorizar captación solar térmica y bomba de intercambio. No activar termo eléctrico salvo temperatura insuficiente.
+sábado 12/12/2026: Priorizar captación solar térmica y bomba de intercambio. No activar termo eléctrico salvo temperatura insuficiente.
+domingo 13/12/2026: Priorizar captación solar térmica y bomba de intercambio. No activar termo eléctrico salvo temperatura insuficiente.
+lunes 14/12/2026: Priorizar captación solar térmica y bomba de intercambio. No activar termo eléctrico salvo temperatura insuficiente.
+martes 15/12/2026: Comprobar temperatura del acumulador solar. Usar termo eléctrico únicamente como apoyo.
+miércoles 16/12/2026: Comprobar temperatura del acumulador solar. Usar termo eléctrico únicamente como apoyo.
+
+Riego
+-----
+jueves 10/12/2026 06:00–08:00 | riego
+viernes 11/12/2026 06:00–08:00 | riego
+sábado 12/12/2026 06:00–08:00 | riego
+
+Cocina solar
+------------
+jueves 10/12/2026 12:00–16:00 | índice solar 1.00
+viernes 11/12/2026 12:00–16:00 | índice solar 1.00
+sábado 12/12/2026 12:00–16:00 | índice solar 1.00
+domingo 13/12/2026 12:00–16:00 | índice solar 1.00
+lunes 14/12/2026 12:00–16:00 | índice solar 1.00
+
+Previsión meteorológica
+-----------------------
+Municipio             : Maracena
+Fecha                 : 10/12/2026
+Índice solar          : 1.000
+Índice de cielo       : 1.000
+Precipitación media   : 0.0 %
+Temperatura máxima    : 17 °C
+Penalización térmica  : 0.000
+
+Generación fotovoltaica prevista
+--------------------------------
+Energía FV diaria      : 19.82 kWh
+Pico FV previsto       : 12:00 — 3.18 kW
+
+Perfil horario físico-predictivo FV
+-----------------------------------
+Hora       Gref   Fmet    Gpred   Tamb   Tcell     Pac          Fuente
+----------------------------------------------------------------------
+00:00       0.0   0.70      0.0    7.1     7.1   0.000   AEMET_horario
+01:00       0.0   0.70      0.0    6.5     6.5   0.000   AEMET_horario
+02:00       0.0   0.70      0.0    6.4     6.4   0.000   AEMET_horario
+03:00       0.0   0.70      0.0    6.1     6.1   0.000   AEMET_horario
+04:00       0.0   0.70      0.0    5.7     5.7   0.000   AEMET_horario
+05:00       0.0   0.70      0.0    5.5     5.5   0.000   AEMET_horario
+06:00       0.0   0.70      0.0    5.2     5.2   0.000   AEMET_horario
+07:00       0.0   1.00      0.0    4.9     4.9   0.000   AEMET_horario
+08:00       0.0   1.00      0.0    4.0     4.0   0.000   AEMET_horario
+09:00     200.1   1.00    200.1    5.0     8.6   1.169   AEMET_horario
+10:00     353.6   1.00    353.6    6.0    12.5   2.043   AEMET_horario
+11:00     460.0   1.00    460.0    8.0    16.4   2.629   AEMET_horario
+12:00     564.6   1.00    564.6   11.0    21.2   3.182   AEMET_horario
+13:00     532.8   1.00    532.8   14.0    23.4   2.984   AEMET_horario
+14:00     489.6   1.00    489.6   14.0    22.4   2.750   AEMET_horario
+15:00     382.1   1.00    382.1   15.0    21.6   2.151   AEMET_horario
+16:00     344.2   1.00    344.2   16.0    22.0   1.936   AEMET_horario
+17:00     170.6   1.00    170.6   14.0    17.0   0.973   AEMET_horario
+18:00       0.0   1.00      0.0   12.0    12.0   0.000   AEMET_horario
+19:00       0.0   1.00      0.0   10.0    10.0   0.000   AEMET_horario
+20:00       0.0   1.00      0.0    9.0     9.0   0.000   AEMET_horario
+21:00       0.0   1.00      0.0    8.0     8.0   0.000   AEMET_horario
+22:00       0.0   1.00      0.0    8.0     8.0   0.000   AEMET_horario
+23:00       0.0   1.00      0.0    7.0     7.0   0.000   AEMET_horario
+
+Generación FV diaria estimada : 19.82 kWh
+Pico FV AC estimado           : 12:00 — 3.18 kW
+
+Precios eléctricos para el día 2026-12-10
+Valores expresados en €/kWh
+
+Hora            SPOT     Compra PVPC      Excedentes      Diferencia
+--------------------------------------------------------------------
+00:00        0.20206         0.19430         0.20178        -0.00748
+01:00        0.18634         0.17653         0.18594        -0.00941
+02:00        0.18388         0.17450         0.18346        -0.00896
+03:00        0.18253         0.17303         0.18200        -0.00897
+04:00        0.18324         0.17395         0.18274        -0.00879
+05:00        0.18546         0.17603         0.18488        -0.00885
+06:00        0.21330         0.21049         0.21308        -0.00259
+07:00        0.24106         0.26465         0.24022         0.02443
+08:00        0.24870         0.30034         0.24796         0.05238
+09:00        0.21962         0.24819         0.21876         0.02943
+10:00        0.20094         0.28684         0.19946         0.08738
+11:00        0.18367         0.26691         0.18265         0.08426
+12:00        0.18041         0.26136         0.17933         0.08203
+13:00        0.17672         0.25625         0.17575         0.08050
+14:00        0.17570         0.18725         0.17483         0.01242
+15:00        0.17874         0.19226         0.17779         0.01447
+16:00        0.21044         0.23089         0.20947         0.02142
+17:00        0.23968         0.27458         0.23925         0.03533
+18:00        0.23741         0.34464         0.23678         0.10786
+19:00        0.23488         0.34177         0.23421         0.10756
+20:00        0.23488         0.34259         0.23386         0.10873
+21:00        0.22288         0.32986         0.22188         0.10798
+22:00        0.23595         0.27811         0.23516         0.04295
+23:00        0.22622         0.25318         0.22538         0.02780
+
+Resumen
+-------
+Compra PVPC mínima : 03:00 — 0.17303 €/kWh
+Compra PVPC máxima : 18:00 — 0.34464 €/kWh
+Excedentes mínimos : 14:00 — 0.17483 €/kWh
+Excedentes máximos : 08:00 — 0.24796 €/kWh
+
+Resumen energético sin batería
+------------------------------
+Demanda total             : 21.38 kWh
+Generación FV             : 19.82 kWh
+Autoconsumo FV directo    : 3.15 kWh
+Excedentes FV             : 16.67 kWh
+Déficit cubierto por red  : 18.23 kWh
+Ratio de autoconsumo      : 15.9 %
+Autosuficiencia directa   : 14.7 %
+
+Economía sin batería
+--------------------
+Coste de compras a red    : 5.645 €
+Ingreso por excedentes    : 3.138 €
+Balance económico neto    : 2.507 €
+Valor del autoconsumo     : 0.719 €
+
+Balance horario FV - demanda - precios
+--------------------------------------
+Hora     Demanda       FV   Balance  Déficit   Exced.    Compra     Venta
+-------------------------------------------------------------------------
+00:00       0.24     0.00     -0.24     0.24     0.00    0.1943    0.2018
+01:00       0.24     0.00     -0.24     0.24     0.00    0.1765    0.1859
+02:00       0.24     0.00     -0.24     0.24     0.00    0.1745    0.1835
+03:00       0.24     0.00     -0.24     0.24     0.00    0.1730    0.1820
+04:00       0.24     0.00     -0.24     0.24     0.00    0.1739    0.1827
+05:00       0.24     0.00     -0.24     0.24     0.00    0.1760    0.1849
+06:00       0.24     0.00     -0.24     0.24     0.00    0.2105    0.2131
+07:00       1.88     0.00     -1.88     1.88     0.00    0.2646    0.2402
+08:00       2.73     0.00     -2.73     2.73     0.00    0.3003    0.2480
+09:00       0.22     1.17      0.95     0.00     0.95    0.2482    0.2188
+10:00       0.22     2.04      1.82     0.00     1.82    0.2868    0.1995
+11:00       0.22     2.63      2.41     0.00     2.41    0.2669    0.1827
+12:00       0.22     3.18      2.96     0.00     2.96    0.2614    0.1793
+13:00       0.22     2.98      2.76     0.00     2.76    0.2562    0.1757
+14:00       1.22     2.75      1.53     0.00     1.53    0.1872    0.1748
+15:00       0.22     2.15      1.93     0.00     1.93    0.1923    0.1778
+16:00       0.22     1.94      1.72     0.00     1.72    0.2309    0.2095
+17:00       0.39     0.97      0.58     0.00     0.58    0.2746    0.2392
+18:00       2.19     0.00     -2.19     2.19     0.00    0.3446    0.2368
+19:00       2.79     0.00     -2.79     2.79     0.00    0.3418    0.2342
+20:00       3.69     0.00     -3.69     3.69     0.00    0.3426    0.2339
+21:00       2.79     0.00     -2.79     2.79     0.00    0.3299    0.2219
+22:00       0.24     0.00     -0.24     0.24     0.00    0.2781    0.2352
+23:00       0.24     0.00     -0.24     0.24     0.00    0.2532    0.2254
+
+Resumen del despacho sostenible
+-------------------------------
+Carga de batería          : 4.31 kWh
+Descarga de batería       : 5.35 kWh
+Energía ciclada           : 9.66 kWh
+Ciclos equivalentes       : 0.472
+Compra de red             : 12.88 kWh
+Venta a red               : 12.36 kWh
+Coste de compra           : 4.048 €
+Ingreso por venta         : 2.285 €
+Balance económico neto    : 1.762 €
+SOC final previsto        : 40.0 %
+SOC mínimo previsto       : 40.0 %
+SOC máximo previsto       : 80.0 %
+
+Plan horario sostenible-predictivo
+----------------------------------
+Hora        FV    Dem     SOC  SOCobj    Red+    Red-    Bat+    Bat-  Acción
+--------------------------------------------------------------------------------------------------
+00:00     0.00   0.24   52.5%   80.0%    0.00    0.00    0.00    0.24  DESCARGAR_BATERIA
+01:00     0.00   0.24   50.1%   80.0%    0.00    0.00    0.00    0.24  DESCARGAR_BATERIA
+02:00     0.00   0.24   47.6%   80.0%    0.00    0.00    0.00    0.24  DESCARGAR_BATERIA
+03:00     0.00   0.24   45.1%   80.0%    0.00    0.00    0.00    0.24  DESCARGAR_BATERIA
+04:00     0.00   0.24   42.7%   80.0%    0.00    0.00    0.00    0.24  DESCARGAR_BATERIA
+05:00     0.00   0.24   40.2%   80.0%    0.00    0.00    0.00    0.24  DESCARGAR_BATERIA
+06:00     0.00   0.24   40.0%   80.0%    0.22    0.00    0.00    0.02  DESCARGAR_BATERIA + COMPRAR_RED
+07:00     0.00   1.88   40.0%   80.0%    1.88    0.00    0.00    0.00  COMPRAR_RED
+08:00     0.00   2.73   40.0%   80.0%    2.73    0.00    0.00    0.00  COMPRAR_RED
+09:00     1.17   0.22   48.8%   80.0%    0.00    0.00    0.95    0.00  AUTOCONSUMO + CARGAR_BATERIA
+10:00     2.04   0.22   65.7%   80.0%    0.00    0.00    1.82    0.00  AUTOCONSUMO + CARGAR_BATERIA
+11:00     2.63   0.22   80.0%   80.0%    0.00    0.87    1.54    0.00  AUTOCONSUMO + CARGAR_BATERIA + VENDER
+12:00     3.18   0.22   80.0%   80.0%    0.00    2.96    0.00    0.00  AUTOCONSUMO + VENDER
+13:00     2.98   0.22   80.0%   80.0%    0.00    2.76    0.00    0.00  AUTOCONSUMO + VENDER
+14:00     2.75   1.22   80.0%   80.0%    0.00    1.53    0.00    0.00  AUTOCONSUMO + VENDER
+15:00     2.15   0.22   80.0%   80.0%    0.00    1.93    0.00    0.00  AUTOCONSUMO + VENDER
+16:00     1.94   0.22   80.0%   80.0%    0.00    1.72    0.00    0.00  AUTOCONSUMO + VENDER
+17:00     0.97   0.39   80.0%   80.0%    0.00    0.58    0.00    0.00  AUTOCONSUMO + VENDER
+18:00     0.00   2.19   57.5%   80.0%    0.00    0.00    0.00    2.19  DESCARGAR_BATERIA
+19:00     0.00   2.79   40.0%   80.0%    1.09    0.00    0.00    1.70  DESCARGAR_BATERIA + COMPRAR_RED
+20:00     0.00   3.69   40.0%   73.6%    3.69    0.00    0.00    0.00  COMPRAR_RED
+21:00     0.00   2.79   40.0%   44.9%    2.79    0.00    0.00    0.00  COMPRAR_RED
+22:00     0.00   0.24   40.0%   42.5%    0.24    0.00    0.00    0.00  COMPRAR_RED
+23:00     0.00   0.24   40.0%   40.0%    0.24    0.00    0.00    0.00  COMPRAR_RED
+
+Plan de gestión
+---------------
+Estrategia seleccionada : sostenible_predictiva
+
+Acciones recomendadas:
+  - Esperar una producción fotovoltaica elevada.
+  - Priorizar autoconsumo directo.
+  - Concentrar las cargas flexibles en las horas de mayor disponibilidad solar.
+  - Evitar cargar desde red salvo necesidad energética justificada.
+  - Se han identificado 8 cargas flexibles que pueden desplazarse hacia las horas solares.
+  - Las condiciones solares permiten considerar el uso de los hornos solares en sustitución parcial de la cocina eléctrica.AEMET: predicción diaria: caché
+AEMET: predicción horaria: caché
+ESIOS: precios eléctricos: caché
+
+  - Priorizar el sistema solar térmico y la bomba de intercambio antes de activar el termo eléctrico.
+  - Cuando la producción solar sea insuficiente, priorizar la red frente a descargas de batería de escaso valor energético o económico.
+
+Justificación:
+  - El uso deliberado de la red puede reducir los ciclos equivalentes y prolongar la vida útil de la batería.
+  - La preservación de la vida útil de la batería tiene prioridad sobre beneficios económicos marginales.
+  - La información meteorológica y económica futura se utiliza para evitar ciclos innecesarios.
+  - Las cargas flexibles y el almacenamiento térmico deben aprovecharse antes que la batería.
+
+Estado de sostenibilidad:
+  SOC actual: 55.0 %
+
+Interpretación meteorológica:
+  Calidad solar: alta
+  Índice solar: 1.000
+
+Información económica:
+  Compra mínima : 03:00 — 0.17303 €/kWh
+  Compra máxima : 18:00 — 0.34464 €/kWh
+  Venta máxima  : 08:00 — 0.24796 €/kWh
+
+Demanda prevista:
+  Energía diaria : 21.38 kWh
+  Pico teórico   : 20:00 — 3.69 kW
+
+Métricas:
+  energia_demanda_kwh: 21.38
+
+======================================================================

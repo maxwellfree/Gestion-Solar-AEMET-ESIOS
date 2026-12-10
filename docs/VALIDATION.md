@@ -1,3 +1,5 @@
+> V2.1: véase [modelo estático](STATIC-V21.md), [uso](OPERATION-V21.md) y [validación](VALIDATION-V21.md). Este capítulo describe comportamiento anterior o histórico.
+
 # Validación experimental
 
 > El motor V2 está implementado en `battery/`; los capítulos anteriores describen la arquitectura histórica y propuestas de investigación, no necesariamente el objetivo V2. Véanse [BATTERY.md](BATTERY.md), [OPERATION-V2.md](OPERATION-V2.md) y [VALIDATION-V2.md](VALIDATION-V2.md) para la especificación, operación y evidencia V2.

@@ -752,6 +752,13 @@ def mostrar_resultado_bateria(r, temperatura=None):
         t = h*60 + m + r['time_step_minutes']
         return f'{t//60:02d}:{t%60:02d}'
     print('GESTIÓN PREDICTIVA DE BATERÍAS')
+    if r.get('mode')=='estatico':
+        print(f"CONFIGURACIÓN CONSTANTE: Max A Charge = {r['charge_limit_a']} A | Max A Discharge = {r['discharge_limit_a']} A")
+        for explanation in r['explanations']: print(explanation)
+        print('Comparación (coste neto / ajustado / SOC final):')
+        for name,variant in r['comparisons'].items():
+            if variant['feasible']: print(f"  {name}: {variant['cost_eur']:.2f} / {variant['adjusted_cost_eur']:.2f} EUR / {variant['soc_final']:.1%}")
+            else: print(f'  {name}: no factible')
     print('=' * 70)
     print('Pesos: autoconsumo {:.0%} | economía {:.0%} | conservación {:.0%}'.format(*r['weights']))
     if temperatura is not None:
@@ -871,6 +878,9 @@ def main():
 
 
     parser.add_argument("--bateria-modo", choices=["autoconsumo", "economia", "conservacion", "equilibrado", "personalizado"])
+    parser.add_argument("--bateria-algoritmo", choices=["estatico","dinamico"], default="dinamico")
+    parser.add_argument("--bateria-soc-max-fisico", type=float, default=1.0)
+    parser.add_argument("--bateria-paso-a", type=int, default=1)
     parser.add_argument("--bateria-pesos", nargs=3, type=float, metavar=("AUTO", "EUROS", "VIDA"))
     parser.add_argument("--temperatura-bateria", type=float)
     parser.add_argument("--bateria-soc-min", type=float)
@@ -1081,7 +1091,7 @@ def main():
                     raise ValueError('No quedan intervalos horarios completos hoy; use --autonomo o espere a mañana.')
             resultado = optimize_from_balance(balance, configuracion, args.soc,
                 args.temperatura_bateria, args.bateria_pesos if args.bateria_modo == "personalizado" else args.bateria_modo,
-                args.bateria_soc_min, args.bateria_soc_final_min)
+                args.bateria_soc_min, args.bateria_soc_final_min, strategy=args.bateria_algoritmo, **({"physical_soc_max":args.bateria_soc_max_fisico,"current_step_a":args.bateria_paso_a} if args.bateria_algoritmo=="estatico" else {}))
             if args.json:
                 print(json.dumps(resultado, ensure_ascii=False, indent=2))
             else:

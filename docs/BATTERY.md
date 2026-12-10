@@ -1,3 +1,5 @@
+> V2.1: véase [modelo estático](STATIC-V21.md), [uso](OPERATION-V21.md) y [validación](VALIDATION-V21.md). Este capítulo describe comportamiento anterior o histórico.
+
 # Motor de baterías V2: modelo, algoritmo y operación
 
 [English](BATTERYen.md) · [Validación V2](VALIDATION-V2.md) · [Operación y caché](OPERATION-V2.md)

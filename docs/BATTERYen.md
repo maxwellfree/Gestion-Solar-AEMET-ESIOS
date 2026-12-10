@@ -1,3 +1,5 @@
+> V2.1: see [static model](STATIC-V21en.md), [operation](OPERATION-V21.md) and [validation](VALIDATION-V21en.md). This chapter describes earlier or legacy behavior.
+
 # Battery engine V2: model, algorithm and operation
 
 [Español](BATTERY.md) · [V2 validation](VALIDATION-V2en.md) · [Operation and cache](OPERATION-V2en.md)
