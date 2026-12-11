@@ -1,3 +1,11 @@
+## V2.1 — optimización estática / static optimization
+
+- [Modelo estático](docs/STATIC-V21.md) / [Static model](docs/STATIC-V21en.md)
+- [Uso / Operation](docs/OPERATION-V21.md)
+- [Validación](docs/VALIDATION-V21.md) / [Validation](docs/VALIDATION-V21en.md)
+
+V2.1 añade límites constantes; V2 dinámico y despacho histórico permanecen separados. / V2.1 adds constant limits; dynamic V2 and legacy dispatch remain separate.
+
 <div align="center">
 
 # ☀️ Gestión Solar Predictiva
@@ -206,12 +214,17 @@ Estos valores corresponden únicamente a la instalación utilizada como referenc
 
 ---
 
+## Motor de baterías V2
+
+El motor Python consolidado implementa optimización ponderada, caché diaria persistente y asesoramiento astronómico autónomo. La integración Android V2 está pendiente. Véanse [modelo](docs/BATTERY.md), [operación](docs/OPERATION-V2.md) y [validación](docs/VALIDATION-V2.md).
+
 ## 📚 Documentación técnica
 
 El desarrollo matemático, los algoritmos y el protocolo experimental se mantienen separados del README:
 
 | Documento | Contenido |
 |---|---|
+| 🔋 [**BATTERY.md**](docs/BATTERY.md) | Conservación de baterías y guía de uso Android |
 | 📐 [**MODEL.md**](docs/MODEL.md) | Modelo físico, energético y matemático |
 | 🔋 [**DISPATCH.md**](docs/DISPATCH.md) | Batería, SOC, compra, venta y despacho horario |
 | 📅 [**WEEKLY.md**](docs/WEEKLY.md) | Planificación semanal, cargas flexibles y gestión térmica |
@@ -619,17 +632,22 @@ These parameters describe only the current reference installation and can be rep
 
 ---
 
+## Battery engine V2
+
+The consolidated Python engine implements weighted optimization, persistent daily caching and autonomous astronomical advice. Android V2 integration is pending. See [model](docs/BATTERYen.md), [operation](docs/OPERATION-V2en.md) and [validation](docs/VALIDATION-V2en.md).
+
 ## 📚 Technical documentation
 
 Detailed mathematical models, algorithms and experimental-validation procedures are kept outside the README:
 
 | Document | Contents |
 |---|---|
-| 📐 [**MODEL.md**](docs/MODEL.md) | Physical, energy and mathematical model |
-| 🔋 [**DISPATCH.md**](docs/DISPATCH.md) | Battery, SOC, grid import/export and hourly dispatch |
-| 📅 [**WEEKLY.md**](docs/WEEKLY.md) | Weekly scheduling, flexible loads and thermal management |
-| 🧪 [**VALIDATION.md**](docs/VALIDATION.md) | Experimental validation methodology |
-| 🏗️ [**ARCHITECTURE.md**](docs/ARCHITECTURE.md) | Software architecture and evolution towards real control |
+| 🔋 [**BATTERYen.md**](docs/BATTERYen.md) | Battery preservation and Android user guide |
+| 📐 [**MODELen.md**](docs/MODELen.md) | Physical, energy and mathematical model |
+| 🔋 [**DISPATCHen.md**](docs/DISPATCHen.md) | Battery, SOC, grid import/export and hourly dispatch |
+| 📅 [**WEEKLYen.md**](docs/WEEKLYen.md) | Weekly scheduling, flexible loads and thermal management |
+| 🧪 [**VALIDATIONen.md**](docs/VALIDATIONen.md) | Experimental validation methodology |
+| 🏗️ [**ARCHITECTUREen.md**](docs/ARCHITECTUREen.md) | Software architecture and evolution towards real control |
 | ⚙️ [**INSTALLATIONen.md**](docs/INSTALLATIONen.md) | Installation, APIs, credentials and setup |
 
 ---

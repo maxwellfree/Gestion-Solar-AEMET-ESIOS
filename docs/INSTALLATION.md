@@ -1,4 +1,8 @@
+> V2.1: véase [modelo estático](STATIC-V21.md), [uso](OPERATION-V21.md) y [validación](VALIDATION-V21.md). Este capítulo describe comportamiento anterior o histórico.
+
 # Instalación y configuración
+
+> Para Python V2 consolidado, seguir [OPERATION-V2.md](OPERATION-V2.md). Las instrucciones del `.deb` anterior son históricas; no se ha construido un paquete V2 actualizado.
 
 ## Gestión Solar Predictiva — Guía de puesta en marcha
 

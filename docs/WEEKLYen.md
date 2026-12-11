@@ -1,3 +1,5 @@
+> V2.1: see [static model](STATIC-V21en.md), [operation](OPERATION-V21.md) and [validation](VALIDATION-V21en.md). This chapter describes earlier or legacy behavior.
+
 # Weekly Service Planning
 
 ## Predictive Solar Energy Management — `weekly.py`

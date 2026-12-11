@@ -1,4 +1,8 @@
+> V2.1: see [static model](STATIC-V21en.md), [operation](OPERATION-V21.md) and [validation](VALIDATION-V21en.md). This chapter describes earlier or legacy behavior.
+
 # Installation and Configuration
+
+> For consolidated Python V2, follow [OPERATION-V2en.md](OPERATION-V2en.md). The older `.deb` instructions below are historical; no updated V2 package has been built.
 
 ## Predictive Solar Energy Management --- Setup Guide
 

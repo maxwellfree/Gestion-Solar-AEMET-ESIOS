@@ -1,0 +1,27 @@
+GESTIÓN PREDICTIVA DE BATERÍAS
+======================================================================
+Pesos: autoconsumo 0% | economía 100% | conservación 0%
+Temperatura introducida: 20 °C
+SOC inicial / máximo alcanzado / final: 55.0% / 85.0% / 35.0%
+Techo SOC de planificación: 85.0%
+Producción FV prevista: 16.61 kWh
+Demanda prevista: 14.65 kWh
+Importación: 7.08 kWh | Exportación: 10.66 kWh
+Coste neto estimado: 0.35 EUR | Índice de estrés: 0.55272
+Picos planificados: carga 32.00 A | descarga 55.00 A
+
+PROGRAMA DE CORRIENTES (valores medios previstos)
+Intervalo         Carga A  Descarga A  SOC final
+11:00–13:00          0.00        0.00      55.0%
+13:00–14:00         32.00        0.00      71.0%
+14:00–15:00         28.00        0.00      85.0%
+15:00–18:00          0.00        0.00      85.0%
+18:00–19:00          0.00       45.00      62.5%
+19:00–20:00          0.00        0.00      62.5%
+20:00–21:00          0.00       55.00      35.0%
+21:00–24:00          0.00        0.00      35.0%
+
+Plan desde 11:00; SOC inicial supuesto al comienzo de ese intervalo.
+Solo informativo: las corrientes previstas no garantizan la corriente real.
+El techo SOC es de planificación, no un ajuste impuesto al inversor.
+El índice de estrés no predice años de vida útil.
